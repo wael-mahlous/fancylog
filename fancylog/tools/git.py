@@ -50,7 +50,8 @@ class GitInfo:
         repo
             A gitpython repo object.
         """
-        self.head = GitHead(repo.head.commit)
+        self.repo = repo
+        self.head = GitHead(self.repo.head.commit)
 
 
 def get_git_info(repo_path):

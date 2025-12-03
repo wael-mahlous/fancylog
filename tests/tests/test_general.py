@@ -442,3 +442,15 @@ def test_multiprocessing_warning_on_windows(tmp_path):
             fancylog,
             multiprocessing_aware=True,
         )
+
+def test_git_info():
+    """Tests that the `get_git_info()` function is working properly.
+
+    If it is, then the exposed `repo` attribute will be a git.repo.base.Repo
+    object [1] representing this current repository. We simply call the
+    `is_valid_object()` method to assert that a commit we know exists (the
+    latest commit as of this writing) exists.
+
+    [1] https://gitpython.readthedocs.io/en/stable/reference.html#git.repo.base.Repo
+    """
+    assert fancylog.tools.git.get_git_info("").repo.is_valid_object("c2deb8f")

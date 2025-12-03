@@ -36,6 +36,7 @@ dev = [
 	"tox",
 	"pre-commit",
  	"setuptools_scm",
+  "fancylog[git]",
 ]
 
 git = ["gitpython"]
